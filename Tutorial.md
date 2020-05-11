@@ -29,7 +29,7 @@ where the latest versions are deployed. Alternatively, Phantaus can be start loc
 
 When phantasus opens the starting screen should appear:
 
-![start screen](images/start_screen.jpg)
+[[/images/start_screen.jpg|alt="Stating screen"]]
 
 
 ## Preparing the dataset for analysis
