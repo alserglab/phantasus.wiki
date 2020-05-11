@@ -27,7 +27,7 @@ The simplest way to try Phantasus application is to go to web-site
 [[https://ctlab.itmo.ru/phantasus]] or its mirror [[https://artyomovlab.wustl.edu/phantasus]]
 where the latest versions are deployed. Alternatively, Phantaus can be start locally (see Serving Phantasus section).
 
-When phantasus opens the starting screen should appear:
+When Phantasus opens the starting screen should appear:
 
 [[/images/start_screen.jpg|alt="Stating screen"]]
 
