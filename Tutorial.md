@@ -25,11 +25,11 @@ treated with three stimuli: LPS, IFNg and combined LPS+INFg.
 
 The simplest way to try Phantasus application is to go to web-site
 [[https://ctlab.itmo.ru/phantasus]] or its mirror [[https://artyomovlab.wustl.edu/phantasus]]
-where the latest versions are deployed. Alternatively, Phantaus can be start locally (see Serving Phantasus section).
+where the latest versions are deployed. Alternatively, Phantaus can be start locally (see [[Serving Phantasus]]).
 
 When Phantasus opens the starting screen should appear:
 
-[[/images/start_screen.jpg|alt="Stating screen"]]
+[[images/start_screen.jpg]]
 
 
 ## Preparing the dataset for analysis
@@ -42,9 +42,7 @@ where `GSE53986` should be entered. Clicking the _Load_ button
 (or pressing _Enter_ on the keyboard) will start the loading.
 After a few seconds, the corresponding heatmap should appear. 
 
-```{r, out.width = "750px", echo = FALSE}
-knitr::include_graphics("images/dataset_loaded.jpg")
-```
+[[images/dataset_loaded.jpg]]
 
 On the heatmap, the rows correspond to genes (or microarray probes).
 The rows are annotated with _Gene symbol_ and _Gene ID_ annotaions
@@ -63,17 +61,13 @@ The large values there indicate that the data is not log-scaled,
 which is important for most types of gene expression analysis.
 
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/huge_value.jpg")
-```
+[[images/huge_value.jpg]]
 
 For the proper further analysis it is recommended to normalize the 
 matrix. To normalize values go to _Tools/Adjust_ menu and
 check _Log 2_ and _Quantile normalize_ adjustments.
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/adjust_tool.jpg")
-```
+[[images/adjust_tool.jpg|width=500px]]
 
 The new tab with adjusted values will appear. All operations that modify gene expression
 matrix (such as adjustment, subsetting and several others) create a new tab. This allows 
@@ -87,9 +81,7 @@ by _Gene symbol_ column (one click on column header), entering `Actb` in the sea
 field and going to the first match by clicking down-arrow next to the field. 
 There are five probes corresponding to Actb gene in the considered microarray.
 
-```{r, out.width = "600px", echo = FALSE}
-knitr::include_graphics("images/duplicates.jpg")
-```
+[[images/duplicates.jpg]]
 
 To simplify the analysis it is better to have one row per gene 
 in the gene expression matrix. 
@@ -99,9 +91,7 @@ across all samples. Such method removes the noise of lowly-expressed probes.
 Go to _Tools/Collapse_ and choose _Maximum Median Probe_ as the method and 
 _Gene ID_ as the collapse field. 
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/collapse_tool.jpg")
-```
+[[images/collapse_tool.jpg]]
 
 The result will be shown in a new tab. 
 
@@ -116,14 +106,10 @@ _Tools/Create Calculated Annotation_ menu.
 Select `Mean` operation, optionally enter a name for the resulting column,
 and click _OK_. The result will appear as an additional column in row annotations.
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/calculated_annotation_tool.jpg")
-```
+[[images/calculated_annotation_tool.jpg]]
 
 
-```{r, out.width = "600px", echo = FALSE}
-knitr::include_graphics("images/calculated_annotation_loaded.jpg")
-```
+[[images/calculated_annotation_loaded.jpg]]
 
 Now this annotation can be used to filter genes.
 Open _Tools/Filter_ menu. Click _Add_ to add a new filter. Choose `mean_expression`
@@ -134,13 +120,9 @@ so after closing the dialog with _Close_ button only the genes passing the filte
 will be displayed.
 
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/filter_tool.jpg")
-```
+[[images/filter_tool.jpg]]
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/filter_tool_result.jpg")
-```
+[[images/filter_tool_result.jpg]]
 
 It is more convenient to extract these genes into a new tab. 
 For this, select all genes (click on any gene and press _Ctrl+A_) and 
@@ -163,18 +145,14 @@ One of the ways to asses quality of the dataset is to use
 principal component analysis (PCA) method. This can be done
 using _Tools/Plots/PCA Plot_ menu.
 
-```{r, out.width = "550px", echo = FALSE}
-knitr::include_graphics("images/pcaplot_tool_clean.png")
-```
+[[images/pcaplot_tool_clean.png|width=600px]]
 
 You can customize color, size and labels of points on the chart 
 using values from annotation. Here we set color to come from
 _treatment_ annotation.
 
 
-```{r, out.width = "550px", echo = FALSE}
-knitr::include_graphics("images/pcaplot_tool_finished.png")
-```
+[[images/pcaplot_tool_finished.png|width=600px]]
 
 It can be seen that in this dataset the first replicates in each condition 
 are outliers.
@@ -184,17 +162,13 @@ are outliers.
 Another useful dataset exploration tool is k-means clustering.
 Use _Tools/Clustering/k-means_ to cluster genes into 16 clusters.
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/kmeans_tool.jpg")
-```
+[[images/kmeans_tool.jpg]]
 
 Afterwards, rows can be sorted by _clusters_ column. By using 
 menu _View/Fit to window_ one can get a "bird's-eye view" on the dataset.
 Here also one can clearly see outlying samples.
 
-```{r, out.width = "600px", echo = FALSE}
-knitr::include_graphics("images/kmeans_result.jpg")
-```
+[[images/kmeans_result.jpg]]
 
 **Hierarchical clustering**
 
@@ -202,9 +176,7 @@ _Tool/Hierarchical clustering_ menu can be used to cluster
 samples and highlight outliers (and 
 concordance of other samples) even further. 
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/hierarchical_tool.jpg")
-```
+[[images/hierarchical_tool.jpg]]
 
 **Filtering outliers**
 
@@ -212,9 +184,7 @@ Now, when outliers are confirmed and easily viewed with the dendrogram
 from the previous step, you can select the good samples 
 and extract them into another heatmap (by clicking _Tools/New Heat Map_ or pressing _Ctrl+X_).
 
-```{r, out.width = "600px", echo = FALSE}
-knitr::include_graphics("images/good_samples.jpg")
-```
+[[images/good_samples.jpg]]
 
 ## Differential gene expression
 
@@ -227,16 +197,12 @@ _Untreated_ and _LPS_ as classes. Clicking _OK_
 will call differential gene expression analysis method 
 with [*limma*](https://bioconductor.org/packages/limma) R package.
 
-```{r, out.width = "500px", echo = FALSE}
-knitr::include_graphics("images/limma_tool.jpg")
-```
+[[images/limma_tool.jpg|width=500px]]
 
 The rows can be ordered by decreasing *t*-statistic column to see which genes are the most
 up-regulated upon LPS treatment. 
 
-```{r, out.width = "600px", echo = FALSE}
-knitr::include_graphics("images/limma_results.png")
-```
+[[images/limma_results.png]]
 
 **Pathway analysis with FGSEA**
 
@@ -249,15 +215,11 @@ with _FGSEA_ tool.
 Open _Tools/Pathway Analysis/Perform FGSEA_, then select Pathway database, which corresponds specimen used in dataset
 (Mus Musculus in this example), ranking column and column with ENTREZID or Gene IDs.
 
-```{r, out.width = "600px", echo = FALSE}
-knitr::include_graphics("images/fgsea_tool.png")
-```
+[[images/fgsea_tool.png]]
 
 Clicking OK will open new tab with pathways table.
 
-```{r, out.width = "800px", echo = FALSE}
-knitr::include_graphics("images/fgsea_result.png")
-```
+[[images/fgsea_result.png]]
 
 Clicking on table row will provide additional information on pathway: pathway name, genes in pathway, leading edge.
 You can save result of analysis in `TSV` format.
